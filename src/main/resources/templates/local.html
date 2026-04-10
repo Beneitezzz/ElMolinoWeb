@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Molino - Local</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{index :: barraDeNavegacion}"></header>
+
+<main>
+    <section class="hero-local">
+        <div class="hero-content">
+            <p class="hero-subtitle-local" >Tu cafetería para disfrutar en General Roca</p>
+            <p class="hero-title-local">Un espacio pensado para</p>
+            <p class="hero-title-local">relajarse y comer como en casa</p>
+        </div>
+    </section>
+    <section class="map-section">
+        <h2 class="section-title">Nuestra Ubicación</h2>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3099.1303517520196!2d-67.57991982354775!3d-39.035147271695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x960a1d316712137b%3A0x62a40f6db6333140!2sEl%20Molino%20Confiter%C3%ADa%20y%20Reposter%C3%ADa!5e0!3m2!1ses-419!2sar!4v1767987947310!5m2!1ses-419!2sar"
+                    width="1520"
+                    height="500"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+        </div>
+    </section>
+</main>
+</body>
+</html>

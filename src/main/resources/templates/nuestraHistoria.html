@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Molino - Local</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{index :: barraDeNavegacion}"></header>
+<section class="hero-local">
+    <div class="hero-content">
+        <p class="hero-subtitle-local" >Tu cafetería para disfrutar en General Roca</p>
+        <p class="hero-title-local">Un espacio pensado para</p>
+        <p class="hero-title-local">relajarse y comer como en casa</p>
+    </div>
+</section>
+<section class="timeline-section">
+    <h1 class="history-title">Nuestra Historia</h1>
+
+    <div class="timeline">
+
+        <div class="timeline-container left">
+            <div class="content">
+                <img th:src="@{/images/historia/foto1930.jpg}" alt="Foto antigua 1930" class="history-img">
+                <div class="text-wrap">
+                    <h2>1930</h2>
+                    <p>Se funda Confitería y Repostería "El Molino" en plena crisis y en un local pequeño sobre calle Tucumán al 747, por Don Miguel Arias padre, un inmigrante español.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-container right">
+            <div class="content">
+                <img th:src="@{/images/historia/foto1942.jpg}" alt="Foto antigua 1942" class="history-img">
+                <div class="text-wrap">
+                    <h2>1942</h2>
+                    <p>Don Miguel Arias hijo se hace cargo de la empresa y se muda a Tucumán 776.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-container left">
+            <div class="content">
+                <div class="text-wrap">
+                    <h2>1967</h2>
+                    <p>Don Miguel Arias decide el cierre del sector cafetería, concentrando la actividad en la confitería y repostería que lo caracteriza.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-container right">
+            <div class="content">
+                <img th:src="@{/images/historia/foto1979.webp}" alt="Foto antigua 1979" class="history-img">
+                <div class="text-wrap">
+                    <h2>1979</h2>
+                    <p>La familia Arias logra reubicar a su pujante empresa en un local propio situado en la avenida principal Julio A. Roca 926.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-container left">
+            <div class="content">
+                <div class="text-wrap">
+                    <h2>1981</h2>
+                    <p>En el antiguo lugar de la calle Tucumán 776 comienza a funcionar un bar cuyos dueños le solicitan a Don Miguel hijo les ceda el nombre "El Molino" en honor a la trayectoria de la empresa. En principio se llamó "El Viejo Molino" y luego, a partir de 1997 paso a llamarse "El Nuevo Molino". En ningún caso nuestra empresa tuvo vínculo alguno con el clasico bar, pero la similitud del nombre habitualmente llama a confusión.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-container right">
+            <div class="content">
+                <div class="text-wrap">
+                    <h2>1994</h2>
+                    <p>Se lleva a cabo la apertura de la primera sucursal de la empresa en Av. Roca 1414 (misma cuadra donde se encontraba el conocido Hotel Bristol, hoy Hotel Estepa). En ese mismo año se hace cargo de la confitería su nieta, Mirta Susana Arias</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-container left">
+            <div class="content">
+                <div class="text-wrap">
+                    <h2>1995</h2>
+                    <p>Se reabre el sector cafetería con un servicio de delivery para los locales comerciales y oficinas aledañas. Es tambien este mismo año que desde la empresa se inicia la distribución de materias primas y afines al supermercado Kimar de la ciudad y a los supermercados Casma de las ciudades vecinas de Cipolletti y Neuquén.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-container right">
+            <div class="content">
+                <img th:src="@{/images/historia/foto1996.jpeg}" alt="Foto antigua 1942" class="history-img">
+                <div class="text-wrap">
+                    <h2>1996</h2>
+                    <p>La sucursal se traslada sobre calle Tucumán 750, ampliando el sector cafetería y relanzando la elaboración de helados. Durante este año la empresa se inicia en la organización integral de eventos con servicios para todo el Alto Valle y Valle Medio,</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-container left">
+            <div class="content">
+                <div class="text-wrap">
+                    <h2>1999</h2>
+                    <p>Se toma la conseción del salon de eventos de La Asociación Española durante dos exitosos años para luego, culminada la conseción, continuar realizando eventos en otros salones del Alto Valle, además de atender en su rubro a emrpesas de forma directa.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-container right">
+            <div class="content">
+                <img th:src="@{/images/historia/foto1996.jpeg}" alt="Foto antigua 1942" class="history-img">
+                <div class="text-wrap">
+                    <h2>2000</h2>
+                    <p>Fallece Don Miguel Arias hijo, tenaz, estudiante en la elaboración de productos, prolífio artesano del chocolate y de las confituras, un brillante repostero.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-container left">
+            <div class="content">
+                <div class="text-wrap">
+                    <h2>2002</h2>
+                    <p>Ante la crisis politica y económica del pais, El Molino cierra sus sucursales a pleno a la atención de su salon y planta elaboradora de Av. Roca 926 como así también finalizando la distribución de materias primas a supermercados.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-container right">
+            <div class="content">
+                <div class="text-wrap">
+                    <h2>2009</h2>
+                    <p>En un ciclo exitoso de 12 años se cierra el sector de Organización de eventos para dar curso a la elaboración de confituras y al servicio de cafetería.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-container left">
+            <div class="content">
+                <div class="text-wrap">
+                    <h2>2016</h2>
+                    <p>Luego de estar al frente del negocio por casi ventidos años, fallece la señora Mirta Susana Arias.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-container right">
+            <div class="content">
+                <img th:src="@{/images/historia/foto2025.jpg}" alt="Foto antigua 1942" class="history-img">
+                <div class="text-wrap">
+                    <h2>1942</h2>
+                    <p>Se continúa con la atención y la fabrica concentrada en calle Av. Roca 926. Siendo cuatro generaciones... Padre, Hijo, Nieta y Bisnieto que han mantenido la tradición y los sabores durante más de noventa años junto con el crecimiento de la ciudad, con la incorporación de nuevos servicios y productos, constituyendose en lo más representativo de su hábito social que, además, ha permanecido en el tiempo. "El Molino" le debe su nombre a Don Miguel Arias padre, que observaba pensativo el movimiento de las aspas de un molino sobre el aroyo de su pueblo natal en España... Benavides de Orbigo</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+</section>
+</body>
+</html>

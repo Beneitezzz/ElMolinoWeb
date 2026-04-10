@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Molino - Experiencias</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{index :: barraDeNavegacion}"></header>
+
+<main>
+    <section class="hero-experiencias">
+        <div class="hero-content">
+            <p class="hero-subtitle" >Viví tu</p>
+           <p class="hero-title">EXPERIENCIA EL MOLINO</p>
+        </div>
+    </section>
+    <section class="gallery-section">
+        <div class="gallery-grid">
+        </div>
+    </section>
+    <section class="gallery-section">
+        <div class="gallery-grid">
+
+            <div class="gallery-item big">
+                <img th:src="@{/images/experienica/experiencia1.webp}" alt="Experiencia 1">
+            </div>
+
+            <div class="gallery-item">
+                <img th:src="@{/images/experienica/experiencia2.webp}" alt="Experiencia 2">
+            </div>
+
+            <div class="gallery-item tall">
+                <img th:src="@{/images/experienica/experiencia3.jpg}" alt="Experiencia 3">
+            </div>
+
+            <div class="gallery-item wide">
+                <img th:src="@{/images/experienica/experiencia4.webp}" alt="Experiencia 4">
+            </div>
+
+            <div class="gallery-item"><img th:src="@{/images/experienica/experiencia5.webp}" alt="Foto 5"></div>
+            <div class="gallery-item"><img th:src="@{/images/experienica/experiencia6.webp}" alt="Foto 6"></div>
+            <div class="gallery-item"><img th:src="@{/images/experienica/experiencia7.webp}" alt="Foto 7"></div>
+            <div class="gallery-item"><img th:src="@{/images/experienica/experienica8.webp}" alt="Foto 8"></div>
+
+        </div>
+    </section>
+    <section class="fans-section">
+        <div class="carousel-container">
+            <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+
+            <div class="fans-carousel-wrapper" id="carouselWrapper">
+                <div class="fans-container">
+                    <div class="fan-card">
+                        <span class="quote-icon">“</span>
+                        <p>Hermoso lugar, muy buena carta, precios accesibles y atención impecable. Lo mejor de la zona.</p>
+                        <h4 class="fan-name">- Mauro</h4>
+                    </div>
+                    <div class="fan-card">
+                        <span class="quote-icon">“</span>
+                        <p>Excelente y rápida atención. Las porciones son muy abundantes, muy rico todo. ¡Vuelvo siempre!</p>
+                        <h4 class="fan-name">- Fernando</h4>
+                    </div>
+                    <div class="fan-card">
+                        <span class="quote-icon">“</span>
+                        <p>Hermosa la decoración y el menú es completísimo. Sus tortas son un 10 total.</p>
+                        <h4 class="fan-name">- Thenny</h4>
+                    </div>
+                    <div class="fan-card">
+                        <span class="quote-icon">“</span>
+                        <p>La mejor pastelería que probé en mucho tiempo. El ambiente es super cálido y acogedor.</p>
+                        <h4 class="fan-name">- Valentina</h4>
+                    </div>
+                    <div class="fan-card">
+                        <span class="quote-icon">“</span>
+                        <p>Ideal para merendar con amigas. Los boxes de desayuno son increíbles y muy completos.</p>
+                        <h4 class="fan-name">- Julieta</h4>
+                    </div>
+                    <div class="fan-card">
+                        <span class="quote-icon">“</span>
+                        <p>Atención de primera. Me sorprendió la rapidez con la que trajeron el pedido a pesar de estar lleno.</p>
+                        <h4 class="fan-name">- Ricardo</h4>
+                    </div>
+                    <div class="fan-card">
+                        <span class="quote-icon">“</span>
+                        <p>Un clásico de la ciudad. La calidad de los productos se mantiene igual de excelente que siempre.</p>
+                        <h4 class="fan-name">- Matías</h4>
+                    </div>
+                    <div class="fan-card">
+                        <span class="quote-icon">“</span>
+                        <p>Probé el cheesecake de frutos rojos y es de otro planeta. Super recomendado el lugar.</p>
+                        <h4 class="fan-name">- Sofía</h4>
+                    </div>
+                    <div class="fan-card">
+                        <span class="quote-icon">“</span>
+                        <p>Excelente relación precio-calidad. Es mi lugar favorito para trabajar con la compu mientras tomo un café.</p>
+                        <h4 class="fan-name">- Ignacio</h4>
+                    </div>
+                </div>
+            </div>
+
+            <button class="next" onclick="moveSlide(1)">&#10095;</button>
+        </div>
+    </section>
+</main>
+<script>
+    const wrapper = document.getElementById('carouselWrapper');
+    let autoScroll;
+
+    function getScrollAmount() {
+        const firstCard = wrapper.querySelector('.fan-card');
+        // Ancho de tarjeta + gap (30px)
+        return firstCard.offsetWidth + 30;
+    }
+
+    function moveSlide(direction) {
+        const scrollAmount = getScrollAmount();
+        // Si llega al final, vuelve al principio
+        if (direction === 1 && (wrapper.scrollLeft + wrapper.offsetWidth) >= wrapper.scrollWidth) {
+            wrapper.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+            wrapper.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        }
+    }
+
+    // Función para el scroll automático cada 5 segundos
+    function startAutoScroll() {
+        autoScroll = setInterval(() => {
+            moveSlide(1);
+        }, 5000);
+    }
+
+    // Detener el auto-scroll si el usuario interactúa
+    wrapper.addEventListener('mouseenter', () => clearInterval(autoScroll));
+    wrapper.addEventListener('mouseleave', startAutoScroll);
+
+    // Iniciar al cargar la página
+    window.onload = startAutoScroll;
+</script>
+</body>
+</html>

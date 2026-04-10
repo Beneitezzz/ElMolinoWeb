@@ -1,0 +1,789 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    position: relative; /* Cambiado de absolute a relative para que ocupe su lugar */
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    z-index: 1000;
+    background-color: #ffffff !important; /* Blanco sólido */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Sombra suave para separar de la foto */
+}
+
+.logo {
+    font-family: 'Pacifico', cursive; /* Fuente cursiva para el logo */
+    font-size: 32px;
+    color: #e8c3b9; /* Color rosado suave del logo */
+}
+
+.menu > ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+.menu ul li a:hover {
+    color: #e8c3b9 !important; /* Rosado al pasar el mouse */
+}
+.menu ul li a {
+    text-decoration: none;
+    color: #333333 !important;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)),
+    url('https://images.unsplash.com/photo-1535141192574-5d4897c12636?q=80&w=1974&auto=format&fit=crop') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    padding-left: 80px;
+}
+
+.hero-text h1 {
+    color: white;
+    font-size: 70px; /* Tamaño grande para el impacto visual */
+    line-height: 0.9;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+.hero-text h2{
+    color: white;
+    font-size: 55px;
+    line-height: 0.6;
+    font-weight: 500;
+}
+.hero-text h1 span {
+    text-transform: lowercase;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+.hero-experiencias {
+    height: 60vh; /* Altura de la sección (60% de la pantalla) */
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url('../images/experienica/experiencia1.webp'); /* Cambia por tu ruta real */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center; /* Centra el texto verticalmente */
+    justify-content: center; /* Centra el texto horizontalmente */
+    text-align: center;
+    color: #FFFFFF; /* Blanco puro */
+}
+
+.hero-content {
+    color: #FFFFFF;
+    text-transform: uppercase;
+    max-width: 90%;
+}
+.hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 65px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1;
+    text-transform: uppercase;
+    margin: 0;
+}
+.hero-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+/* Botón WhatsApp */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 2000;
+    cursor: pointer;
+    text-decoration: none;
+    /* Aplicamos la transición SOLO al contenedor principal */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Evita que cualquier sub-elemento herede movimientos raros */
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+
+.whatsapp-btn:hover {
+    transform: translateY(-5px); /* Se eleva suavemente */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3); /* La sombra crece con él */
+}
+
+.whatsapp-btn img {
+    width: 35px;
+    height: auto;
+    display: block;
+    pointer-events: none; /* Evita que el mouse interactúe solo con la imagen */
+    transition: none !important; /* BLOQUEA cualquier movimiento extra de la imagen */
+}
+/* Contenedor del dropdown */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* El menú oculto */
+.dropdown-content {
+    display: none; /* Se oculta por defecto */
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.95); /* Fondo blanco casi opaco */
+    min-width: 200px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    z-index: 100;
+    top: 100%; /* Aparece justo debajo del texto */
+    left: 0;
+    list-style: none;
+    padding: 10px 0;
+    border-radius: 4px;
+}
+
+/* Estilo de los enlaces dentro del desplegable */
+.dropdown-content li a {
+    color: #333 !important; /* Texto oscuro para que se lea sobre el blanco */
+    padding: 10px 20px;
+    display: block;
+    font-size: 12px;
+}
+
+.dropdown-content li a:hover {
+    background-color: #f1f1f1;
+    color: #e8c3b9 !important; /* Color rosado del logo al pasar el mouse */
+}
+
+/* MOSTRAR EL MENÚ AL PASAR EL MOUSE */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+.menu ul li:last-child .dropdown-content {
+    left: auto;
+    right: 0;
+    margin-right: -10px; /* Ajusta según necesites para que respire un poco */
+}
+
+/* Sección de Reseñas */
+.reviews-section {
+    padding: 80px 50px;
+    background-color: #fcf9f8; /* Un rosado muy suave de fondo */
+    text-align: center;
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+.reviews-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; /* Para que en el celular se pongan uno debajo de otro */
+}
+
+.review-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 300px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Sombra muy sutil */
+    transition: transform 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-10px); /* Efecto al pasar el mouse */
+}
+
+.stars {
+    color: #e8c3b9; /* El color rosado de tu marca */
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.review-text {
+    font-style: italic;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.client-name {
+    font-weight: 700;
+    color: #333;
+    font-size: 14px;
+}
+
+.gallery-section {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-grid {
+    display: grid;
+    /* Crea 4 columnas de igual tamaño */
+    grid-template-columns: repeat(4, 1fr);
+    /* Define una altura base para las filas */
+    grid-auto-rows: 250px;
+    gap: 15px; /* Espacio entre fotos */
+}
+
+.gallery-item {
+    overflow: hidden;
+    position: relative;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    /* Esto evita que la imagen se estire, la recorta para llenar el cuadro */
+    object-fit: cover;
+    border-radius: 4px;
+    transition: transform 0.5s ease;
+}
+
+/* --- CLASES PARA TAMAÑOS DISTINTOS --- */
+
+/* Ocupa 2 columnas y 2 filas */
+.gallery-item.big {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+/* Ocupa 2 columnas de ancho */
+.gallery-item.wide {
+    grid-column: span 2;
+}
+
+/* Ocupa 2 filas de alto */
+.gallery-item.tall {
+    grid-row: span 2;
+}
+
+/* Efecto al pasar el mouse */
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* --- RESPONSIVE: IMPORTANTE --- */
+@media (max-width: 900px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en tablets */
+    }
+}
+
+@media (max-width: 500px) {
+    .gallery-grid {
+        display: block; /* En celulares vuelve a una sola columna */
+    }
+    .gallery-item {
+        margin-bottom: 15px;
+        height: 300px;
+    }
+}
+/* Contenedor exterior para dar aire a los costados */
+.fans-section {
+    padding: 80px 5%; /* Espacio lateral con respecto a la pantalla */
+    overflow: hidden;
+}
+
+/* Contenedor que limita el ancho de las 3 tarjetas juntas */
+.carousel-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.fans-carousel-wrapper {
+    width: 100%;
+    overflow-x: auto; /* Permite scroll manual */
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory; /* Ajuste automático al soltar */
+    scrollbar-width: none; /* Oculta barra en Firefox */
+}
+
+.fans-carousel-wrapper::-webkit-scrollbar {
+    display: none; /* Oculta barra en Chrome/Safari */
+}
+
+.fans-container {
+    display: flex;
+    gap: 30px; /* Espacio entre tarjetas */
+}
+
+.fan-card {
+    /* Calculamos para que entren exactamente 3 restando los gaps */
+    flex: 0 0 calc(33.333% - 20px);
+    scroll-snap-align: center; /* Centra la tarjeta al scrollear */
+    background-color: #FDF2F0;
+    border: 1px solid #E8C3B9;
+    border-radius: 12px;
+    padding: 40px 30px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 15px rgba(232, 195, 185, 0.2);
+}
+.logo-img {
+    height: 50px; /* Ajusta este valor según el tamaño de tu barra */
+    width: auto;  /* Mantiene la proporción de la imagen */
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+/* Efecto sutil al pasar el mouse */
+.logo-img:hover {
+    transform: scale(1.05);
+}
+
+/* Eliminamos estilos de texto que ya no necesitamos en el logo */
+.logo a {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+.hero-local {
+    height: 60vh; /* Altura de la sección (60% de la pantalla) */
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url('../images/presentacionElMolino2.jpg'); /* Cambia por tu ruta real */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center; /* Centra el texto verticalmente */
+    justify-content: center; /* Centra el texto horizontalmente */
+    text-align: center;
+    color: #FFFFFF; /* Blanco puro */
+}
+.hero-subtitle-local{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;      /* <--- Cámbialo a 20px o 18px */
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.hero-title-local{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 50px;      /* <--- Cámbialo a 50px o 45px */
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.1;     /* Un poco más de aire entre líneas si es más chico */
+    text-transform: uppercase;
+    margin: 0;
+}
+.map-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #ffffff;
+}
+
+.map-container {
+    max-width: 1520px;
+    margin: 0 auto;
+    border-radius: 15px; /* Bordes redondeados para que combine con tus fotos */
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 450px;
+    display: block;
+}
+
+/* Ajuste para celulares */
+@media (max-width: 768px) {
+    .map-container iframe {
+        height: 300px;
+    }
+}
+/* Contenedor de la imagen (Hero) */
+.regala-hero {
+    position: relative; /* Necesario para que el sello se ubique respecto a esto */
+    height: 60vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+    url('../images/tortas/torta1.jpeg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* QUITAMOS el overflow: hidden para que el círculo pueda "salir" de la sección */
+}
+
+.regala-content {
+    color: white;
+}
+
+/* EL SELLO CIRCULAR: Mitad y Mitad */
+.quiero-torta-sello {
+    position: absolute;
+    /* Si el alto es 140px, usamos -70px para que quede a la mitad exacta */
+    bottom: -70px;
+    left: 50%;
+    transform: translateX(-50%); /* Lo centra perfectamente de forma horizontal */
+
+    width: 140px;
+    height: 140px;
+    background-color: #E8C3B9; /* Rosado El Molino */
+    color: white;
+    border-radius: 50%; /* Lo hace un círculo perfecto */
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    /* Tipografía */
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    line-height: 1.1;
+    text-align: center;
+    letter-spacing: 1px;
+
+    /* Sombra para que resalte sobre el fondo blanco de abajo */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    z-index: 100;
+}
+
+/* Espacio extra en la sección de abajo para que el círculo no pise el texto */
+/* --- GRILLA DE PRODUCTOS --- */
+.productos-lista {
+    padding: 140px 5% 80px; /* Mucho padding arriba para que entre el sello de "Quiero Torta" */
+    background-color: #fff;
+}
+
+.products-grid {
+    display: grid;
+    /* Crea columnas automáticas (aprox 4 por fila en PC) */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* --- TARJETA INDIVIDUAL --- */
+.product-card {
+    border: 1px solid #E8C3B9; /* Borde rosado suave */
+    border-radius: 20px;
+    overflow: hidden; /* Para que la imagen respete las esquinas redondeadas */
+    background-color: white;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(232, 195, 185, 0.3); /* Sombra rosada al flotar */
+}
+
+/* CABECERA CON LAS FOTOS */
+.card-header {
+    position: relative;
+    height: 300px; /* Altura fija para la foto principal */
+    margin-bottom: 60px; /* Espacio abajo para que entre el círculo */
+}
+
+.main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Recorta la foto para llenar el espacio sin deformar */
+}
+
+/* EL CÍRCULO PEQUEÑO (DETALLE) */
+.circle-detail {
+    position: absolute;
+    bottom: -50px; /* Baja la mitad de su tamaño (100px / 2) */
+    left: 50%;
+    transform: translateX(-50%); /* Lo centra horizontalmente */
+
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 5px solid #ffffff; /* Borde blanco grueso para separarlo */
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    background: white;
+}
+
+.circle-detail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.2); /* Un pequeño zoom al detalle queda bien */
+}
+
+/* CUERPO DEL TEXTO */
+.card-body {
+    padding: 0 25px 30px; /* Espacio a los costados y abajo */
+    text-align: center;
+}
+
+.product-title {
+    font-family: 'Montserrat', sans-serif;
+    color: #9EC4BB; /* Color verde agua estilo La Capke (o usa #E8C3B9 si prefieres rosado) */
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.product-desc {
+    font-family: 'Montserrat', sans-serif;
+    color: #666666; /* Gris oscuro para lectura */
+    font-size: 13px;
+    line-height: 1.6; /* Altura de línea para que sea fácil de leer */
+}
+/* Contenedor principal para centrar */
+.typing-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: #fff; /* O transparente si va sobre foto */
+}
+
+/* Texto estático ("En El Molino creamos") */
+.static-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 35px; /* Ajusta según necesites */
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+}
+
+/* Texto dinámico (lo que cambia) */
+.dynamic-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 35px;
+    font-weight: 700;
+    color: #E8C3B9; /* Tu color rosado de marca */
+    margin: 0;
+    display: flex; /* Para que el cursor quede al lado */
+}
+
+/* El cursor que parpadea */
+.cursor {
+    display: inline-block;
+    width: 3px;
+    background-color: #333;
+    animation: blink 1s infinite;
+    margin-left: 5px;
+}
+
+/* Animación del cursor */
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* Responsivo para celular */
+@media (max-width: 768px) {
+    .typing-wrapper {
+        flex-direction: column; /* Uno abajo del otro en celus */
+        text-align: center;
+    }
+    .static-text, .dynamic-text {
+        font-size: 24px;
+    }
+}
+.btn-flecha {
+    text-decoration: none;
+    color: #333333; /* Color gris oscuro para el texto */
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;     /* Letra gruesa */
+    font-size: 13px;
+    letter-spacing: 1px;  /* Un poco de aire entre letras */
+    text-transform: uppercase;
+
+    display: inline-flex; /* Para alinear texto y flecha */
+    align-items: center;
+    gap: 8px; /* Espacio entre la palabra y la flecha */
+
+    transition: color 0.3s ease;
+}
+/* Estilo para la imagen (Icono) */
+/* (El resto de estilos de imagen y botón que ya tenías...) */
+.info-icon {
+    height: 80px;
+    margin-bottom: 20px;
+}
+.info-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 15px; /* Espacio entre el texto y el botón */
+    line-height: 1.4;
+}
+.info-section {
+    display: flex;             /* Pone los elementos uno al lado del otro */
+    justify-content: center;   /* CENTRA el grupo horizontalmente */
+    flex-wrap: wrap;           /* Si no entran (celular), bajan automáticamente */
+    gap: 60px;                 /* Espacio entre cada tarjeta */
+    padding: 80px 20px;        /* Aire arriba, abajo y a los costados */
+    max-width: 1200px;         /* Que no se estire infinito en pantallas gigantes */
+    margin: 0 auto;            /* Centra el bloque entero en la página */
+}
+.info-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 280px;              /* Ancho fijo para que todas sean iguales */
+}
+/* --- ESTILOS BASE DE LA LÍNEA DE TIEMPO (Igual que antes) --- */
+.history-title {
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 40px;
+    font-weight: 900;
+    color: #333;
+    margin: 50px 0;
+    text-transform: uppercase;
+}
+.timeline {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0 100px;
+}
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    background-color: #E8C3B9;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -3px;
+    border-radius: 3px;
+}
+.timeline-container {
+    padding: 10px 40px;
+    position: relative;
+    width: 50%;
+    box-sizing: border-box;
+}
+.timeline-container::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    right: -17px;
+    background-color: white;
+    border: 4px solid #E8C3B9;
+    top: 20px;
+    border-radius: 50%;
+    z-index: 1;
+}
+.left { left: 0; }
+.right { left: 50%; }
+.right::after { left: -16px; }
+
+/* --- NUEVOS ESTILOS PARA LAS TARJETAS CON FOTO --- */
+
+/* El contenedor de la tarjeta ahora es Flex */
+.content {
+    padding: 20px;
+    background-color: white;
+    position: relative;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    /* Flexbox para alinear imagen y texto */
+    display: flex;
+    align-items: center; /* Centrados verticalmente */
+    gap: 20px; /* Espacio entre foto y texto */
+    border-left: 5px solid #E8C3B9; /* Borde decorativo por defecto a la izquierda */
+}
+
+/* Estilo de la imagen histórica */
+.history-img {
+    width: 120px;  /* Tamaño fijo para uniformidad */
+    height: 120px; /* Cuadradas */
+    object-fit: cover; /* Recorta para que no se deforme */
+    border-radius: 10px; /* Bordes redondeados */
+    flex-shrink: 0; /* Evita que la imagen se aplaste si hay mucho texto */
+}
+
+/* Estilos del texto */
+.text-wrap h2 {
+    color: #E8C3B9;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.text-wrap p {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.5;
+    color: #555;
+    margin: 0;
+    font-size: 14px;
+}
+
+/* --- LA MAGIA: Invertir el orden en el lado derecho --- */
+.right .content {
+    /* Invierte el orden: Texto a la izq, Imagen a la der */
+    flex-direction: row-reverse;
+    /* Alinea el texto a la derecha para que quede pegado a la foto */
+    text-align: right;
+    /* Cambiamos el borde decorativo al lado derecho */
+    border-left: none;
+    border-right: 5px solid #E8C3B9;
+}
+
+/* --- RESPONSIVE (Adaptación a celulares) --- */
+@media screen and (max-width: 600px) {
+    .timeline::after { left: 31px; }
+    .timeline-container { width: 100%; padding-left: 70px; padding-right: 25px; }
+    .timeline-container::after { left: 15px; }
+    .right { left: 0%; }
+
+    /* En celular, apilamos la foto arriba del texto siempre */
+    .content, .right .content {
+        flex-direction: column; /* Uno arriba del otro */
+        text-align: center; /* Texto centrado */
+        /* Quitamos los bordes laterales y ponemos uno arriba */
+        border-left: none;
+        border-right: none;
+        border-top: 5px solid #E8C3B9;
+    }
+
+    .history-img {
+        width: 100%; /* Foto grande en celular */
+        height: auto;
+        max-height: 200px;
+        margin-bottom: 15px;
+    }
+}

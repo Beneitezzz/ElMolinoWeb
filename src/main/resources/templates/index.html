@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Molino- Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header th:fragment="barraDeNavegacion" class="navbar">
+  <div class="logo">
+      <a th:href="@{/}">
+        <img th:src="@{/images/LogoElMolino.png}" alt="Logo El Molino" class="logo-img">
+      </a>
+  </div>
+  <nav class="menu">
+    <ul>
+      <li><a th:href="@{/nuestraHistoria}">Nuestra historia</a></li>
+      <li class="dropdown">
+        <a href="#">Regalá El Molino ▾</a>
+        <ul class="dropdown-content">
+          <li><a th:href="@{/regala/tortas}">Tortas</a></li>
+          <li><a th:href="@{/regala/desayunos}">Desayunos</a></li>
+          <li><a th:href="@{/regala/boxes}">Boxes</a></li>
+        </ul>
+      </li>
+      <li><a th:href="@{/experiencias}" >Experiencias</a></li>
+      <li><a th:href="@{/local}">Local</a></li>
+      <li class="dropdown">
+        <a href="#">+ Info ▾</a>
+        <ul class="dropdown-content">
+          <li>
+            <a href="http://localhost:8081" target="_blank">Carta</a>
+          </li>
+          <li><a th:href="@{/info/preguntasFrecuentes}">Preguntas Frecuentes</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>TE DAMOS <br> LA BIENVENIDA <br> AL PLACER <br> <span>de comer como en casa</span></h1>
+  </div>
+</section>
+<div class="typing-wrapper">
+  <h2 class="static-text">En El Molino creamos&nbsp;</h2>
+  <h2 class="dynamic-text">
+    <span class="typed-word"></span><span class="cursor">&nbsp;</span>
+  </h2>
+</div>
+<a href="https://wa.me/5492984379848?text=Hola!%20Quisiera%20hacer%20una%20consulta"
+   class="whatsapp-btn"
+   target="_blank">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+<section class="info-section">
+
+  <div class="info-card">
+    <img th:src="@{/images/fast-delivery.png}" alt="Delivery" class="info-icon">
+    <p class="info-text">Hacé tu pedido:<br>Take away o delivery</p>
+    <a href="#" class="btn-flecha">QUIERO PEDIR →</a>
+  </div>
+
+  <div class="info-card">
+    <img th:src="@{/images/cafe.png}" alt="Local" class="info-icon">
+    <p class="info-text">Visitá nuestra<br>sucursal en Gral. Roca</p>
+    <a th:href="@{/local}" class="btn-flecha">ENCONTRANOS →</a>
+  </div>
+
+</section>
+
+</div>
+<script>
+  const typedWordSpan = document.querySelector(".typed-word");
+  const cursorSpan = document.querySelector(".cursor");
+
+  // AQUÍ PUEDES CAMBIAR LAS PALABRAS QUE QUIERAS QUE APAREZCAN
+  const words = ["MOMENTOS", "EXPERIENCIAS", "DULZURA", "RECUERDOS"];
+
+  const typingDelay = 200;   // Velocidad al escribir (ms)
+  const erasingDelay = 100;  // Velocidad al borrar (ms)
+  const newTextDelay = 2000; // Tiempo de espera antes de borrar (ms)
+  let wordIndex = 0;
+  let charIndex = 0;
+
+  function type() {
+    if (charIndex < words[wordIndex].length) {
+      if(!cursorSpan.classList.contains("typing")) cursorSpan.classList.add("typing");
+      typedWordSpan.textContent += words[wordIndex].charAt(charIndex);
+      charIndex++;
+      setTimeout(type, typingDelay);
+    } else {
+      cursorSpan.classList.remove("typing");
+      setTimeout(erase, newTextDelay);
+    }
+  }
+
+  function erase() {
+    if (charIndex > 0) {
+      if(!cursorSpan.classList.contains("typing")) cursorSpan.classList.add("typing");
+      typedWordSpan.textContent = words[wordIndex].substring(0, charIndex - 1);
+      charIndex--;
+      setTimeout(erase, erasingDelay);
+    } else {
+      cursorSpan.classList.remove("typing");
+      wordIndex++;
+      if (wordIndex >= words.length) wordIndex = 0;
+      setTimeout(type, typingDelay + 1100);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function() { // Inicia cuando carga la página
+    if(words.length) setTimeout(type, newTextDelay + 250);
+  });
+</script>
+</body>
+</html>

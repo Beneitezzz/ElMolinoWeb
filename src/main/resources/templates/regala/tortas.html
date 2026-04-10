@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Molino - Local</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{index :: barraDeNavegacion}"></header>
+
+<main>
+    <section class="regala-hero">
+        <div class="regala-content">
+            <p class="regala-subtitle">REGALÁ EL MOLINO</p>
+            <h1 class="regala-title">nuestras TORTAS</h1>
+
+            <div class="quiero-torta-sello">
+                QUIERO<br>TORTA
+            </div>
+        </div>
+    </section>
+    <section class="productos-lista">
+        <div class="products-grid">
+
+            <div class="product-card">
+                <div class="card-header">
+                    <img th:src="@{/images/tortas/torta1.jpeg}" class="main-img" alt="Tres Leches">
+                    <div class="circle-detail">
+                        <img th:src="@{/images/tortas/torta1.jpeg}" alt="Detalle">
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3 class="product-title">TRES LECHES</h3>
+                    <p class="product-desc">
+                        Bizcochuelo de vainilla embebido en tres variedades de leche:
+                        leche evaporada, leche condensada y crema de leche.
+                        Cubierta de crema chantilly.
+                    </p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-header">
+                    <img th:src="@{/images/tortas/torta2.jpeg}" class="main-img" alt="Cookie Cake">
+                    <div class="circle-detail">
+                        <img th:src="@{/images/tortas/torta2.jpeg}" alt="Detalle">
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3 class="product-title">COOKIE CAKE</h3>
+                    <p class="product-desc">
+                        Capas de cookies de almendras, relleno de dulce de leche,
+                        crema chantilly y mix de frutos rojos. Decorada con pétalos de flores.
+                    </p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-header">
+                    <img th:src="@{/images/tortas/torta3.jpeg}" class="main-img" alt="Lemon Pie">
+                    <div class="circle-detail">
+                        <img th:src="@{/images/tortas/torta3.jpeg}" alt="Detalle">
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3 class="product-title">LEMON QUEEN</h3>
+                    <p class="product-desc">
+                        Cheesecake de chocolate blanco y frambuesas sobre una base de almendras,
+                        con mousse de limón y merengue italiano.
+                    </p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-header">
+                    <img th:src="@{/images/tortas/torta4.jpeg}" class="main-img" alt="Red Velvet">
+                    <div class="circle-detail">
+                        <img th:src="@{/images/tortas/torta4.jpeg}" alt="Detalle">
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3 class="product-title">RED VELVET</h3>
+                    <p class="product-desc">
+                        Bizcochuelo de textura suave, de color rojo, relleno con capas de
+                        cheesecream de chocolate blanco y cubierto de buttercream.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</main>
+</body>
+</html>

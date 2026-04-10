@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # Servicio de la Base de Datos
+  mysql-db:
+    image: mysql:latest
+    container_name: mi-base-datos
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234  # ¡Cambia esto!
+      MYSQL_DATABASE: mi_proyecto_db             # Crea esta DB automáticamente al inicio
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql               # Para no perder los datos si borras el contenedor
+
+  # Servicio de tu Aplicación
+  app:
+    build: .                                    # Usa el Dockerfile de la carpeta actual
+    container_name: mi-aplicacion
+    ports:
+      - "8080:8080"                             # Ajusta si tu app usa otro puerto (ej. 3000 para Node)
+    environment:
+      # CONFIGURACIÓN PARA JAVA / SPRING BOOT
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/mi_proyecto_db
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 1234
+
+      # SI USAS NODE.JS, PONDRIAS ALGO ASÍ:
+      # DB_HOST: mysql-db
+      # DB_USER: root
+      # DB_PASS: tu_contraseña_secreta
+    depends_on:
+      - mysql-db                                # Espera a que la DB arranque antes de iniciar la app
+
+volumes:
+  mysql_data:
